@@ -18,6 +18,8 @@ function pine(ctx,x,y,size,color) {
 function valley(ctx,night) {
   const g=ctx.createLinearGradient(0,75,0,450);g.addColorStop(0,night?'#27354f':'#62617d');g.addColorStop(.44,night?'#708399':'#daa18a');g.addColorStop(1,'#adc0bb');ctx.fillStyle=g;ctx.fillRect(0,0,1024,460);
   wash(ctx,831,155,155,night?'#e4e5c83d':'#ffe2b642');
+  for(let i=0;i<49;i++){const x=328+(i*137)%685,y=89+(i*53)%96;ellipse(ctx,x,y,i%9===0?1.5:.8,i%9===0?1.5:.8,'#fff0c599');}
+  wash(ctx,849,144,90,'#fff1b72b');
   ellipse(ctx,849,144,34,34,'#efe2b5');ellipse(ctx,838,136,32,32,night?'#768298':'#a38c93');
   for(let i=0;i<12;i++) {
     const x=385+i*63,y=99+(i%4)*14;line(ctx,[[x,y],[x+48,y-4],[x+91,y-1]],'#f6c4a332',3);
@@ -61,6 +63,11 @@ function station(ctx,state) {
   const glass=ctx.createLinearGradient(30,195,125,275);glass.addColorStop(0,'#e5b16c');glass.addColorStop(1,'#865b4e');ctx.fillStyle=glass;ctx.fillRect(35,198,89,77);
   line(ctx,[[77,196],[77,278]],'#3d4243',6);line(ctx,[[32,236],[128,236]],'#3d4243',5);
   path(ctx,[[35,199],[68,199],[35,231]],'#f8d79b38');
+  // The open lamp-room entrance spills warm light onto the platform.
+  ctx.fillStyle='#352c32';ctx.fillRect(23,325,82,114);ctx.strokeStyle='#bd8b58';ctx.lineWidth=4;ctx.strokeRect(23,325,82,114);
+  const door=ctx.createLinearGradient(26,325,102,440);door.addColorStop(0,'#f6c67d');door.addColorStop(1,'#a56540');ctx.fillStyle=door;ctx.fillRect(29,329,70,108);
+  line(ctx,[[47,331],[47,435]],'#72523e',4);line(ctx,[[30,358],[98,358]],'#82563c',3);
+  path(ctx,[[29,438],[99,438],[195,452],[3,458]],'#ffd28335');wash(ctx,65,377,102,'#ffbb4b27');
   ctx.fillStyle='#1b333d';ctx.fillRect(150,196,111,105);ctx.strokeStyle='#b39a71';ctx.lineWidth=3;ctx.strokeRect(150,196,111,105);
   ctx.fillStyle='#dec69b';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText('MOONRISE LINE',206,213);ctx.font='25px Georgia';ctx.fillText('19:40',206,243);ctx.font='9px sans-serif';ctx.fillText('LAST CAR · NIGHT MAIL',206,262);ctx.fillText('KEEP THE LIGHT',206,283);ctx.textAlign='left';
   // Oiled shelf with the actual collectable.

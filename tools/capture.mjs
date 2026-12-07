@@ -15,7 +15,7 @@ try {
   for(const [index,state] of ['cover','talk','splice','ending'].entries()) {
     const png=resolve(`/tmp/emberline-${state}.png`);
     const jpg=resolve(`screenshots/${index+1}-${state}.jpg`);
-    const result=spawnSync(browser,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--hide-scrollbars','--force-device-scale-factor=1','--window-size=1024,640','--virtual-time-budget=1500',`--user-data-dir=/tmp/emberline-capture-profile`,`--screenshot=${png}`,`http://localhost:8080/?state=${state}`],{encoding:'utf8'});
+    const result=spawnSync(browser,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--hide-scrollbars','--force-device-scale-factor=1','--window-size=1024,640','--virtual-time-budget=1500',`--user-data-dir=/tmp/emberline-capture-profile`,`--screenshot=${png}`,`http://localhost:8080/?state=${state}`],{encoding:'utf8',timeout:30000});
     if(result.status!==0)throw new Error(result.stderr || 'Chrome capture failed');
     const conversion=spawnSync('python3',[resolve('tools/to-jpeg.py'),png,jpg],{encoding:'utf8'});
     if(conversion.status!==0)throw new Error(conversion.stderr);

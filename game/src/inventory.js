@@ -4,6 +4,8 @@ export const items = {
   key: { name: 'Cage Key', description: 'Odile trusts me with the night mail now.' },
   rope: { name: 'Coil of Rope', description: 'Waxed hemp. Enough for a keeper’s splice.' },
   pouch: { name: 'Sealed Mail Pouch', description: 'Seventeen letters. One smells faintly of my father’s tobacco.' },
+  wick: { name: 'Spare Wick', description: 'Clean cotton braid. The old wick has burned to ash.' },
+  seal: { name: 'Wax Seal', description: 'Tamm’s night-post seal. Click the mail pouch, or clear the target and press Enter, to guard its stories.' },
 };
 export function drawItem(ctx, id, x, y, scale = 1) {
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -21,6 +23,11 @@ export function drawItem(ctx, id, x, y, scale = 1) {
     ctx.beginPath(); ctx.moveTo(7, 12); ctx.lineTo(17, 18); ctx.stroke();
   } else if (id === 'key') {
     ctx.beginPath(); ctx.arc(-7,-9,7,0,Math.PI*2); ctx.moveTo(-2,-4); ctx.lineTo(12,12); ctx.lineTo(17,7); ctx.moveTo(8,8); ctx.lineTo(13,3); ctx.stroke();
+  } else if (id === 'wick') {
+    ctx.strokeStyle='#f4dfb1';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-17,12);ctx.quadraticCurveTo(3,-20,17,8);ctx.stroke();
+    ctx.strokeStyle='#a98960';ctx.lineWidth=1;for(let i=-12;i<15;i+=5){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+4,7);ctx.stroke();}
+  } else if (id === 'seal') {
+    ctx.fillStyle='#b94149';ctx.beginPath();ctx.arc(0,2,16,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#edbb78';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,2,10,0,Math.PI*2);ctx.stroke();ctx.font='bold 18px Georgia';ctx.fillStyle='#f5d294';ctx.fillText('T',-6,9);
   } else {
     ctx.fillStyle = '#bd7952'; ctx.beginPath(); ctx.roundRect(-18, -13, 36, 29, 4); ctx.fill();
     ctx.strokeStyle = '#e7c190'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-18,-13); ctx.lineTo(0,3); ctx.lineTo(18,-13); ctx.stroke();
@@ -44,5 +51,5 @@ export function drawInventory(ctx, state) {
       ctx.fillStyle = '#f3ddba'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(items[id].name, x+68, 614); ctx.textAlign = 'left';
     } else { ctx.fillStyle = '#45606a'; ctx.font = '18px Georgia'; ctx.fillText('·', x+65, 593); }
   }
-  ctx.fillStyle = '#90a6aa'; ctx.font = '10px sans-serif'; ctx.fillText('TAB / ENTER  explore     I  inventory     ESC  release item     •     Click an object, then its destination.', 126, 635);
+  ctx.fillStyle = '#90a6aa'; ctx.font = '11px sans-serif'; ctx.fillText('TAB / ENTER explore   I inventory   J journal   ESC release   •   Choose an item, then its destination.', 126, 635);
 }

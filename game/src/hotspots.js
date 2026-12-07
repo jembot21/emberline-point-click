@@ -1,4 +1,7 @@
+import { roomHotspots } from './lamp-room.js';
+import { items } from './inventory.js';
 export const hotspots = [
+  { id:'door', name:'Lamp Room Door', x:15, y:322, w:99, h:119, walk:143, labelX:71, labelY:333 },
   { id:'bench', name:'Workbench', x:151, y:373, w:139, h:71, walk:201, labelX:158, labelY:346 },
   { id:'shelf', name:'Lamp Shelf', x:83, y:249, w:114, h:73, walk:184, labelX:134, labelY:239 },
   { id:'lamp', name:'Signal Lamp', x:300, y:196, w:62, h:108, walk:358, labelX:330, labelY:182 },
@@ -6,19 +9,20 @@ export const hotspots = [
   { id:'cage', name:'Mail Cage', x:661, y:339, w:98, h:99, walk:647, labelX:707, labelY:327 },
   { id:'cable', name:'Frayed Cable', x:491, y:164, w:112, h:63, walk:501, labelX:552, labelY:151 },
   { id:'winch', name:'Winch Wheel', x:315, y:355, w:83, h:87, walk:401, labelX:355, labelY:343 },
+  { id:'tamm', name:'Tamm', x:754, y:300, w:70, h:142, walk:739, labelX:791, labelY:298 },
 ];
-export function hitTest(x, y) { return hotspots.find(h => x >= h.x && x <= h.x+h.w && y >= h.y && y <= h.y+h.h); }
+export function sceneHotspots(state) { return state.scene==='lamp-room' ? roomHotspots.filter(h=>h.id!=='tamm'||state.spliced) : hotspots; }
+export function hitTest(x, y, state) { return sceneHotspots(state).find(h => x >= h.x && x <= h.x+h.w && y >= h.y && y <= h.y+h.h); }
 export function cursorLabel(state) {
-  const target = hotspots.find(h => h.id === state.hover);
+  const target = state.hover==='pouch' && state.items.includes('pouch')?{name:items.pouch.name}:sceneHotspots(state).find(h => h.id === state.hover);
   if (!target) return state.selected ? 'Choose a destination for your item' : 'Wren Hollow • last collection, 19:40';
-  const names = { crank:'Brass Crank', flask:'Ember Oil Flask', key:'Cage Key', rope:'Coil of Rope', pouch:'Sealed Mail Pouch' };
-  return state.selected ? `Use ${names[state.selected]} on ${target.name}` : `${state.verb} ${target.name}`;
+  return state.selected ? `Use ${items[state.selected].name} on ${target.name}` : `${state.verb} ${target.name}`;
 }
 export function drawHotspots(ctx, state) {
-  for (const h of hotspots) {
+  for (const h of sceneHotspots(state)) {
     const hover = state.hover === h.id;
     const done = (h.id==='lamp' && state.lamp) || (h.id==='cable' && state.spliced) || (h.id==='cage' && state.cage);
-    ctx.font = `${hover ? 'bold ' : ''}11px sans-serif`;
+    ctx.font = `${hover ? 'bold ' : ''}13px sans-serif`;
     const width = ctx.measureText(h.name).width+30;
     ctx.fillStyle = hover ? '#efd193' : '#142f39ef';
     ctx.strokeStyle = hover ? '#fff1bd' : '#b08c5a';
