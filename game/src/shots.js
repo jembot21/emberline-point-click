@@ -13,11 +13,13 @@ export function applyShot(state, name) {
     state.hover='odile'; return;
   }
   act(state,'odile',null,'Talk');choose(state,0); act(state,'cage','key'); act(state,'cable','rope');act(state,'tamm',null,'Talk');
+  act(state,'steps',null,'Use');act(state,'mirror',null,'Use');act(state,'down',null,'Use');
   if (name === 'cover') {
+    state.fenX=state.targetX=461;
     state.selected='crank';state.hover='winch';
     say(state,'ODILE','There she glows. Your father kept that lamp lit through the storm year. The valley watched it. So will they tonight.');return;
   }
   state.hover='cable';
   if (name === 'splice') {act(state,'door',null,'Use');state.fenX=state.targetX=360;state.journal=true;state.hover=null;say(state,'TAMM','A steady splice, keeper. Take my seal — a pouch that flies unsealed flies gossiping.');}
-  if (name === 'ending') {act(state,'pouch','seal'); act(state,'winch','crank'); state.departure=.8; state.hover=null; }
+  if (name === 'ending') {act(state,'pouch','seal'); act(state,'winch','crank');act(state,'steps',null,'Use');state.fenX=state.targetX=520; state.departure=.8; state.hover=null; }
 }

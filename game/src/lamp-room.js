@@ -12,6 +12,7 @@ export function drawLampRoom(ctx,state) {
   const wall=ctx.createLinearGradient(0,80,0,460);wall.addColorStop(0,'#322d36');wall.addColorStop(.55,'#815239');wall.addColorStop(1,'#352c30');
   ctx.fillStyle=wall;ctx.fillRect(0,82,1024,379);
   wash(ctx,690,300,390,'#f6ad593b');wash(ctx,110,310,180,'#89b8bc24');
+  wash(ctx,390,214,270,'#d27d5930');wash(ctx,824,170,230,'#b4778c28');wash(ctx,480,385,260,'#e5a04d22');
   for(let i=0;i<18;i++)ellipse(ctx,90+(i*137)%900,105+i*18,170+i%3*60,9+i%4*5,i%2?'#f4c28a08':'#241d360c');
   ctx.fillStyle='#f2c887';ctx.font='22px Georgia';ctx.fillText('THE LAMP ROOM',34,125);
   for(let x=0;x<1024;x+=46){line(ctx,[[x,90],[x,413]],'#e7ad651b',2);line(ctx,[[x+5,95],[x+5,410]],'#201e2860',3);}
@@ -40,6 +41,7 @@ export function drawLampRoom(ctx,state) {
   // A great spare signal lantern on the far bench.
   path(ctx,[[626,312],[753,312],[741,391],[639,391]],'#c49551','#e4bd77',4);ellipse(ctx,691,351,14,29,'#ffe09a');line(ctx,[[659,316],[659,388]],'#644b36',4);line(ctx,[[720,316],[720,388]],'#644b36',4);
   path(ctx,[[612,311],[767,311],[733,289],[645,289]],'#b78143');ctx.fillStyle='#6a4432';ctx.fillRect(599,397,360,20);
-  wash(ctx,691,350,85,'#ffda8466');
+  wash(ctx,691,350,145,'#ffca5d65');wash(ctx,691,347,65,'#fff0ba70');
+  const corners=ctx.createRadialGradient(590,300,120,590,300,650);corners.addColorStop(0,'#161c2900');corners.addColorStop(.62,'#161c2910');corners.addColorStop(1,'#161c29b0');ctx.fillStyle=corners;ctx.fillRect(0,82,1024,379);
   for(let i=0;i<750;i++){const x=(i*151)%1024,y=86+(i*67)%365;ctx.fillStyle=i%2?'#fbdca712':'#201e3212';ctx.fillRect(x,y,2+i%4,1);}
 }

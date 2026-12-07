@@ -1,4 +1,5 @@
 import { roomHotspots } from './lamp-room.js';
+import { landingHotspots } from './landing.js';
 import { items } from './inventory.js';
 export const hotspots = [
   { id:'door', name:'Lamp Room Door', x:15, y:322, w:99, h:119, walk:143, labelX:71, labelY:333 },
@@ -10,8 +11,9 @@ export const hotspots = [
   { id:'cable', name:'Frayed Cable', x:491, y:164, w:112, h:63, walk:501, labelX:552, labelY:151 },
   { id:'winch', name:'Winch Wheel', x:315, y:355, w:83, h:87, walk:401, labelX:355, labelY:343 },
   { id:'tamm', name:'Tamm', x:754, y:300, w:70, h:142, walk:739, labelX:791, labelY:298 },
+  { id:'steps', name:'Upper Steps', x:852, y:330, w:150, h:118, walk:905, labelX:925, labelY:318 },
 ];
-export function sceneHotspots(state) { return state.scene==='lamp-room' ? roomHotspots.filter(h=>h.id!=='tamm'||state.spliced) : hotspots; }
+export function sceneHotspots(state) { return state.scene==='landing' ? landingHotspots : state.scene==='lamp-room' ? roomHotspots.filter(h=>h.id!=='tamm'||state.spliced) : hotspots; }
 export function hitTest(x, y, state) { return sceneHotspots(state).find(h => x >= h.x && x <= h.x+h.w && y >= h.y && y <= h.y+h.h); }
 export function cursorLabel(state) {
   const target = state.hover==='pouch' && state.items.includes('pouch')?{name:items.pouch.name}:sceneHotspots(state).find(h => h.id === state.hover);

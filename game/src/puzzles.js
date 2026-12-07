@@ -5,11 +5,12 @@ import { remember } from './journal.js';
 
 export function createState() {
   // Explicit presentation state resets with the puzzle on replay.
-  const presentation={epilogue:false,choiceHover:null};
+  const presentation={epilogue:false,choiceHover:null,mirror:false};
   return { ...presentation, scene:'platform', journal:false, rhyme:false, wick:false, wickTaken:false, riddleTrue:false, riddleMisses:0, sealEarned:false, sealed:false, rhymeBeforeLamp:false, memories:[], items:[], selected:null, verb:'Use', lamp:false, key:false, cage:false, spliced:false, brake:false, ending:false, departure:0, hover:null, fenX:456, targetX:456, pending:null, time:0, moves:0, dialogue:{ speaker:'ODILE', text:lines.cover, choices:[] } };
 }
 export function objective(state) {
   if (state.ending) return 'The last car climbs.';
+  if (state.spliced && !state.mirror) return 'Turn the landing mirror to the observatory.';
   if (state.spliced) return 'Free the brake with the brass crank.';
   if (state.cage) return 'Bind the frayed cable with rope.';
   if (state.key) return 'Unlock the mail cage.';
@@ -19,6 +20,20 @@ export function objective(state) {
 export function act(state, id, selected = state.selected, verb = state.verb) {
   state.moves++;
   const finish = (speaker, text) => say(state, speaker, text);
+  if(!selected && (id==='steps' || id==='down')) {
+    state.scene=id==='steps'?'landing':'platform';state.hover=null;state.journal=false;
+    state.fenX=state.targetX=id==='steps'?240:880;
+    return finish('FEN',id==='steps'?'Above the roofs, the wind still knows Grandfather’s signals.':'Down to the platform. One more careful turn will bring them home.');
+  }
+  if(!selected && id==='mirror') {
+    if(verb==='Look')return finish('FEN','Brass-backed. Grandfather flashed signals to the observatory with this mirror. Now it faces the cliff, catching nothing.');
+    if(verb==='Use'){
+      if(state.mirror)return finish('FEN','Already turned. The observatory window winks back.');
+      if(!state.lamp)return finish('ODILE','Turning it now catches nothing but dusk, Fen! A mirror is only a promise until the lamp burns.');
+      state.mirror=true;remember(state,'Turned the landing mirror to the observatory.');sound();
+      return finish('ODILE','The observatory window just winked back! They see the light, Fen. They know the car is coming.');
+    }
+  }
   if(!selected && (id==='door' || id==='exit')) {
     state.scene=id==='door'?'lamp-room':'platform';state.hover=null;state.journal=false;state.fenX=state.targetX=id==='door'?185:143;
     return finish('FEN',id==='door'?(state.spliced?'Tamm follows me inside, his lantern warming the shelves.':'Warm brass, cotton braid, and time stopped at 19:40. The lamp room remembers every keeper.'):'Back to the platform. The last car is still waiting.');
@@ -86,6 +101,7 @@ export function act(state, id, selected = state.selected, verb = state.verb) {
   if (id === 'winch' && selected === 'crank') {
     if (!state.lamp) return finish('ODILE','Light the signal first. No car climbs blind on my watch.');
     if (!state.spliced) return finish('FEN', 'Turn this now and the cable parts. Rope first, heroics later.');
+    if (!state.mirror) return finish('ODILE','The lamp burns, but mist will swallow it before the observatory. Turn the landing mirror so they can see the light they climb toward.');
     if (!state.items.includes('pouch')) return finish('ODILE', 'Not without the night mail. That is the point of the journey.');
     state.brake = state.ending = true;remember(state,'Freed the brake and sent the mail home.');state.journal=false; state.selected = null; state.departure = 0; sound('winch'); return finish('FEN', lines.ending);
   }

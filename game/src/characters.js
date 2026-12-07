@@ -52,8 +52,10 @@ export function drawCharacters(ctx,state) {
     if(state.spliced)tamm(ctx,473,438);return;
   }
   fen(ctx,state.fenX,438,state.time,Math.abs(state.targetX-state.fenX)>1);
-  odile(ctx,595,435);
-  tamm(ctx,789,439);
+  if(state.scene!=='landing'){
+    odile(ctx,595,435);
+    tamm(ctx,789,439);
+  }
   if(state.ending){
     // Fen raises his hand to the departing mail; the same pose is seen in play.
     line(ctx,[[state.fenX+20,368],[state.fenX+35,344],[state.fenX+31,319]],'#398487',10);

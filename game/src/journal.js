@@ -7,7 +7,7 @@ export function drawJournal(ctx,state) {
   ctx.fillStyle='#ecdbb8';ctx.beginPath();ctx.roundRect(280,82,724,367,7);ctx.fill();ctx.strokeStyle='#ac8050';ctx.lineWidth=3;ctx.stroke();
   ctx.fillStyle='#523a2b';ctx.font='bold 30px Georgia';ctx.fillText('THE KEEPER’S JOURNAL',304,120);
   ctx.font='15px sans-serif';ctx.fillText('J / ESC',918,119);
-  ctx.font='bold 29px sans-serif';ctx.fillText(`${state.lamp?'✓':'○'} SIGNAL   ${state.spliced?'✓':'○'} CABLE   ${state.brake?'✓':'○'} BRAKE`,304,165);
+  ctx.font='bold 25px sans-serif';ctx.fillText(`${state.lamp?'✓':'○'} SIGNAL   ${state.spliced?'✓':'○'} CABLE   ${state.mirror?'✓':'○'} MIRROR   ${state.brake?'✓':'○'} BRAKE`,304,165);
   ctx.strokeStyle='#ab895a';ctx.beginPath();ctx.moveTo(304,179);ctx.lineTo(980,179);ctx.stroke();
   ctx.font='italic 30px Georgia';
   if(state.rhyme)rhyme.split(' / ').forEach((verse,i)=>ctx.fillText(verse,304,215+i*35));

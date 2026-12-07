@@ -9,7 +9,21 @@ export function line(ctx, points, color, width=1) {
 }
 export function ellipse(ctx,x,y,rx,ry,color) {ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
 export function wash(ctx,x,y,r,color) {
-  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#ffd58a00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,`${color.slice(0,7)}00`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+// A soft pigment fringe beneath a silhouette, offset like wet paper bleed.
+export function bleed(ctx,points,color) {
+  ctx.save();ctx.translate(1.5,-1.5);path(ctx,points,color,color,4);ctx.restore();
+}
+export function mist(ctx,x,y,rx,ry) {
+  ellipse(ctx,x,y,rx,ry,'#e6d6e908');
+  ellipse(ctx,x,y,rx*.94,ry*.72,'#e6d6e90c');
+  ellipse(ctx,x,y,rx*.86,ry*.42,'#e6d6e90c');
+}
+export function foreground(ctx) {
+  path(ctx,[[0,435],[24,443],[41,431],[72,452],[83,464],[0,478]],'#102c37');
+  path(ctx,[[958,462],[975,445],[993,450],[1010,434],[1024,441],[1024,480]],'#102a35');
+  pine(ctx,9,476,38,'#0b2631');pine(ctx,1018,478,44,'#0b2631');
 }
 function pine(ctx,x,y,size,color) {
   line(ctx,[[x,y-size*.85],[x,y+4]],color,2);
@@ -17,6 +31,7 @@ function pine(ctx,x,y,size,color) {
 }
 function valley(ctx,night) {
   const g=ctx.createLinearGradient(0,60,0,460);g.addColorStop(0,night?'#202e49':'#343b59');g.addColorStop(.24,'#66516e');g.addColorStop(.48,night?'#7d8296':'#b88288');g.addColorStop(.7,'#a69a9a');g.addColorStop(1,'#477b81');ctx.fillStyle=g;ctx.fillRect(0,0,1024,460);
+  wash(ctx,440,140,330,'#bb82963a');wash(ctx,700,330,310,'#65b5b22e');wash(ctx,130,180,260,'#d3a26722');
   for(let i=0;i<24;i++){
     const y=72+i*12;
     ellipse(ctx,180+(i*113)%800,y,280+i%4*55,8+i%5*3,i%2?'#fbd0aa08':'#243a5b0b');
@@ -31,12 +46,17 @@ function valley(ctx,night) {
   }
   path(ctx,[[220,292],[333,204],[377,226],[467,147],[516,214],[560,195],[624,261],[730,176],[778,211],[851,178],[940,239],[1024,191],[1024,460],[220,460]],'#777f90');
   path(ctx,[[397,218],[467,147],[501,193],[474,184],[458,197],[450,183]],'#c9b9b0');
+  mist(ctx,650,277,410,31);
   path(ctx,[[418,372],[560,251],[621,293],[723,220],[800,275],[903,223],[1024,296],[1024,460],[418,460]],'#5d7f89');
+  mist(ctx,747,320,390,28);
   path(ctx,[[455,440],[604,337],[682,351],[787,285],[865,312],[966,267],[1024,307],[1024,461]],'#436976');
+  mist(ctx,725,371,420,25);
   path(ctx,[[590,458],[688,398],[817,375],[913,311],[1024,343],[1024,460]],'#274f60');
+  wash(ctx,805,373,240,'#74b6b423');wash(ctx,535,264,170,'#bd91a12a');
   for(let i=0;i<48;i++) {const x=350+i*15,y=375+Math.sin(i*.61)*18;pine(ctx,x,y,18+(i%5)*5,'#365f6b');}
   for(let i=0;i<23;i++) pine(ctx,655+i*18,449+Math.sin(i)*9,42+i%4*12,'#1c4354');
   // The observatory is a distant silhouette at the end of the journey.
+  bleed(ctx,[[931,233],[931,206],[958,195],[979,206],[979,233]],'#c6b4b24d');
   path(ctx,[[931,233],[931,206],[958,195],[979,206],[979,233]],'#354c60');
   ellipse(ctx,955,204,24,15,'#3a4b61');ctx.fillStyle='#364a60';ctx.fillRect(931,204,48,8);
   line(ctx,[[956,189],[956,182]],'#d6b78d',2);
@@ -60,7 +80,9 @@ function station(ctx,state) {
   // Timber wall, bevelled posts, copper roof and wood-grain joinery.
   path(ctx,[[0,133],[248,119],[295,164],[285,433],[0,451]],'#694f4a');
   const wall=ctx.createLinearGradient(0,0,290,0);wall.addColorStop(0,'#514249');wall.addColorStop(.65,'#95715a');wall.addColorStop(1,'#55434a');ctx.fillStyle=wall;ctx.fillRect(0,159,285,269);
+  wash(ctx,112,219,150,'#e4b16a2b');wash(ctx,252,331,130,'#ac718c32');wash(ctx,25,390,140,'#3b959526');
   for(let i=0;i<18;i++) {const x=i*17;line(ctx,[[x,170],[x,428]],'#3e354043',2);line(ctx,[[x+3,183],[x+3,419]],'#e7b27818');}
+  bleed(ctx,[[0,126],[238,108],[310,147],[299,154],[238,123],[0,141]],'#e1ad8860');
   path(ctx,[[0,132],[240,116],[309,151],[301,169],[0,156]],'#3c4148','#182f38',3);
   path(ctx,[[0,126],[238,108],[310,147],[299,154],[238,123],[0,141]],'#a86d56');
   for(let i=0;i<18;i++)line(ctx,[[i*15,126-i],[i*15+23,141-i*.1]],'#d6936840');
@@ -83,6 +105,7 @@ function station(ctx,state) {
   ctx.fillStyle='#a88460';ctx.fillRect(94,289,17,14);ctx.fillStyle='#ddd0ae';ctx.fillRect(96,286,13,5);
   line(ctx,[[270,174],[270,426]],'#352f36',17);line(ctx,[[276,175],[276,425]],'#a37956',4);
   // The signal is a brass, glass-sided lantern on a hooked post.
+  line(ctx,[[330.5,426.5],[330.5,208.5],[345.5,193.5]],'#c6b89655',11);
   line(ctx,[[329,428],[329,210],[344,195]],'#23353a',8);line(ctx,[[332,425],[332,212]],'#a08354',2);
   if(state.lamp)wash(ctx,329,247,119,'#ffcf7b85');
   path(ctx,[[308,225],[352,225],[347,272],[313,272]],state.lamp?'#facd79':'#38434a','#c5a16a',3);
@@ -104,6 +127,7 @@ function station(ctx,state) {
 }
 export function drawCar(ctx,x,y,scale=1,mail=false) {
   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  bleed(ctx,[[-71,-57],[-82,-59],[-68,-76],[48,-76],[62,-59],[62,29],[49,39],[-71,39]],'#e5b89755');
   line(ctx,[[-8,-142],[-8,-91],[9,-71]],'#29343c',7);ellipse(ctx,-8,-143,12,9,'#b59465');ellipse(ctx,-8,-143,5,4,'#34434c');
   path(ctx,[[-68,-76],[48,-76],[62,-59],[-82,-59]],'#2c444c','#d5b180',2);
   const g=ctx.createLinearGradient(-70,-60,70,30);g.addColorStop(0,'#ba6b4e');g.addColorStop(1,'#713d40');ctx.fillStyle=g;ctx.fillRect(-71,-57,120,96);
@@ -127,14 +151,15 @@ export function drawBackdrop(ctx,state) {
   path(ctx,[[679,466],[727,525],[738,525],[719,465]],'#233d48');
   line(ctx,[[734,402],[734,358],[816,398],[816,440]],'#38464b',5);line(ctx,[[741,373],[811,408]],'#a88c67',2);
   station(ctx,state);
-  // A real timber notice, bolted above the station wall on roof posts.
-  line(ctx,[[34,164],[34,190]],'#453a3b',8);line(ctx,[[266,163],[266,191]],'#453a3b',8);
-  const notice=ctx.createLinearGradient(0,68,0,168);notice.addColorStop(0,'#513d38');notice.addColorStop(.5,'#714b3c');notice.addColorStop(1,'#423639');
-  ctx.fillStyle=notice;ctx.fillRect(12,68,615,100);ctx.strokeStyle='#d2a56a';ctx.lineWidth=3;ctx.strokeRect(12,68,615,100);
-  for(let i=0;i<4;i++)line(ctx,[[18,72+i*24],[621,72+i*24]],'#e8b77918',2);
-  ctx.fillStyle='#ffe7b4';ctx.font='bold 23px Georgia';ctx.textAlign='center';
-  ['TWO ROOMS TO EXPLORE','TWO NEIGHBOURS WHO REMEMBER YOU','SEVEN THINGS TO MEND & CARRY','AN ENDING RETOLD FROM YOUR DEEDS'].forEach((text,i)=>ctx.fillText(text,319,90+i*24));ctx.textAlign='left';
   ctx.fillStyle='#f2d3a0';ctx.font='22px Georgia';ctx.fillText('E M B E R L I N E',24,181);
+  // Stone steps rise beyond the car, their warm edges catching the signal.
+  for(let i=0;i<6;i++){
+    const x=853+i*25,y=450-i*17;
+    path(ctx,[[x,y],[x+32,y-5],[x+49,y+5],[x+49,y+16],[x,y+17]],i%2?'#626b6b':'#777c75','#293e47',2);
+    line(ctx,[[x,y],[x+32,y-5],[x+49,y+5]],'#c3b193',2);
+  }
+  line(ctx,[[868,411],[868,383],[1005,294],[1005,350]],'#263d47',4);
+  line(ctx,[[870,381],[1007,292]],'#c0aa88',1.5);
   if(!state.ending)drawCar(ctx,850,361,1,state.cage);
   else {const t=Math.min(1,state.departure);drawCar(ctx,850+t*45,361-t*109,1-t*.22,true);}
   // The mail cage: an iron frame, brass lock and hanging letters.
@@ -144,6 +169,7 @@ export function drawBackdrop(ctx,state) {
   path(ctx,[[665,352],[707,337],[751,352]],'#2b3a42','#b5986e',2);ctx.strokeStyle='#ba9a63';ctx.lineWidth=3;ctx.strokeRect(666,352,84,82);
   if(state.cage){line(ctx,[[750,354],[773,362],[773,433],[750,433]],'#a8916b',3);ctx.fillStyle='#273a42';ctx.fillRect(677,384,61,41);}
   else {ellipse(ctx,709,393,6,8,'#d7b271');ctx.fillStyle='#493d3a';ctx.fillRect(708,392,2,5);}
+  foreground(ctx);
   // Seeded paper speckles and fine etched grain, never random per frame.
   ctx.save();ctx.globalAlpha=.06;
   let seed=7142;
