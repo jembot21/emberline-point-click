@@ -33,10 +33,10 @@ for(const name of ['cover','talk','splice','ending']) {
   const state=createState();applyShot(state,name);
   (state.scene==='lamp-room'?drawLampRoom:drawBackdrop)(context,state);drawCharacters(context,state);drawHotspots(context,state);drawDialogue(context,state);drawInventory(context,state);drawJournal(context,state);
   assert(state.items.length>=2);
-  if(name==='cover')assert.equal(cursorLabel(state),'Use Ember Oil Flask on Signal Lamp');
+  if(name==='cover'){assert.equal(cursorLabel(state),'Use Brass Crank on Winch Wheel');assert(state.lamp && state.spliced && !state.brake);assert.deepEqual(state.items,['crank','flask','rope','pouch','seal']);assert.match(state.dialogue.text,/There she glows/);}
   if(name==='talk'){assert(!state.journal);assert.equal(state.dialogue.choices.length,3);assert.match(state.dialogue.text,/storm night/);assert(!state.key);choose(state,0);assert(state.riddleTrue && state.key);}
   if(name==='splice'){assert(state.lamp && state.spliced && state.journal && state.rhyme);assert.equal(state.scene,'lamp-room');assert.deepEqual(state.items,['crank','flask','rope','pouch','seal']);assert(state.memories.length>=4);}
-  if(name==='ending'){assert(state.ending && state.brake && state.departure===1);assert(state.sealed && state.riddleTrue && state.rhymeBeforeLamp);assert.match(epilogue(state).join(' '),/Tamm’s seal guarded/);}
+  if(name==='ending'){assert(state.ending && state.brake && state.departure===.8 && !state.epilogue);assert(state.sealed && state.riddleTrue && state.rhymeBeforeLamp);assert.match(epilogue(state).join(' '),/Tamm’s seal guarded/);}
   console.log(`PASS preset ${name}: real puzzle state and ${painted} cumulative paint operations`);
 }
 // Exercise the real event handlers, walking, gating, and a complete fresh game.
@@ -74,6 +74,7 @@ item('seal');handlers.pointermove({clientX:125+state.items.indexOf('pouch')*145+
 target('tamm');assert.match(state.dialogue.text,/guarded both/);
 target('door');assert(sceneHotspots(state).some(h=>h.id==='tamm'));target('exit');
 item('crank');target('winch');assert(state.ending);
+key('Enter');assert(state.ending && state.epilogue);assert.match(epilogue(state).join(' '),/seventeen letters/);
 key('Enter');assert(!state.ending);assert.equal(state.items.length,0);
 key('Tab');assert.equal(state.hover,'door');key('Tab');assert.equal(state.hover,'bench');key('Enter');assert.equal(state.items.length,0);walk();assert(state.items.includes('crank'));
 key('I');assert.equal(state.selected,'crank');key('Escape');assert.equal(state.selected,null);
@@ -109,5 +110,9 @@ for(const preset of ['', 'cover','talk','splice','ending']) {
   assert.equal(typeof nextFrame,'function');nextFrame(16);
   const snapshot=window.emberline.snapshot();
   assert.equal(snapshot.ending,preset==='ending');
+  if(preset==='ending'){
+    assert(!snapshot.epilogue);key('Enter');nextFrame(32);
+    assert(window.emberline.snapshot().epilogue);
+  }
   console.log(`PASS entry boot and complete frame: ${preset || 'fresh game'}`);
 }

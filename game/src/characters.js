@@ -21,6 +21,7 @@ function fen(ctx,x,y,time,walking) {
   line(ctx,[[8,-106],[12,-106]],'#233743',2);
   path(ctx,[[-13,-92],[9,-92],[13,-84],[-12,-83]],'#d5a05e');
   path(ctx,[[-12,-86],[-30,-76],[-33,-56],[-25,-59],[-20,-76],[0,-84]],'#dba663','#795942',1);
+  line(ctx,[[-16,-114],[-13,-103],[-20,-82],[-28,-60]],'#ffcf8e99',1.5);
   ctx.restore();
 }
 function odile(ctx,x,y) {
@@ -42,6 +43,7 @@ function odile(ctx,x,y) {
   line(ctx,[[-1,-126],[3,-126]],'#c8a55f',1.5);line(ctx,[[1,-115],[7,-115]],'#7c5c5c');
   path(ctx,[[-12,-105],[-1,-95],[9,-105],[9,-98],[-2,-88],[-15,-100]],'#c2a385');
   ellipse(ctx,-11,-79,4,4,'#e0bf78');
+  line(ctx,[[-17,-138],[-18,-127],[-12,-105],[-20,-72],[-29,-23]],'#ffd6a088',1.5);
   ctx.restore();
 }
 export function drawCharacters(ctx,state) {
@@ -49,10 +51,15 @@ export function drawCharacters(ctx,state) {
     fen(ctx,state.fenX,438,state.time,Math.abs(state.targetX-state.fenX)>1);
     if(state.spliced)tamm(ctx,473,438);return;
   }
-  if(state.ending) {odile(ctx,595,435);return;}
   fen(ctx,state.fenX,438,state.time,Math.abs(state.targetX-state.fenX)>1);
   odile(ctx,595,435);
   tamm(ctx,789,439);
+  if(state.ending){
+    // Fen raises his hand to the departing mail; the same pose is seen in play.
+    line(ctx,[[state.fenX+20,368],[state.fenX+35,344],[state.fenX+31,319]],'#398487',10);
+    ellipse(ctx,state.fenX+31,316,5,7,'#edc299');
+    line(ctx,[[state.fenX+27,313],[state.fenX+25,304]],'#edc299',2);
+  }
 }
 
 function tamm(ctx,x,y) {
@@ -67,5 +74,7 @@ function tamm(ctx,x,y) {
   const glow=ctx.createRadialGradient(-33,-41,0,-33,-41,74);glow.addColorStop(0,'#ffc66b70');glow.addColorStop(1,'#ffc66b00');ctx.fillStyle=glow;ctx.fillRect(-107,-115,148,148);
   line(ctx,[[-24,-83],[-32,-59],[-33,-52]],'#645849',8);ellipse(ctx,-33,-53,5,5,'#d7ae83');
   ctx.strokeStyle='#b98e53';ctx.lineWidth=2;ctx.strokeRect(-42,-46,19,26);ctx.fillStyle='#ffd889';ctx.fillRect(-39,-42,13,18);ellipse(ctx,-33,-31,3,9,'#fff0bf');path(ctx,[[-46,-47],[-20,-47],[-26,-53],[-40,-53]],'#2c3338');
+  line(ctx,[[-20,-126],[-16,-139],[11,-137]],'#ffd29088',1.5);
+  line(ctx,[[-22,-98],[-28,-71],[-27,-34]],'#ffd29088',1.5);
   ctx.restore();
 }

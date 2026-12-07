@@ -4,14 +4,17 @@ import { sound } from './audio.js';
 import { remember } from './journal.js';
 
 export function createState() {
-  return { scene:'platform', journal:false, rhyme:false, wick:false, wickTaken:false, riddleTrue:false, riddleMisses:0, sealEarned:false, sealed:false, rhymeBeforeLamp:false, memories:[], items:[], selected:null, verb:'Use', lamp:false, key:false, cage:false, spliced:false, brake:false, ending:false, departure:0, hover:null, fenX:456, targetX:456, pending:null, time:0, moves:0, dialogue:{ speaker:'ODILE', text:lines.cover, choices:[] } };
+  // Explicit presentation state resets with the puzzle on replay.
+  const presentation={epilogue:false,choiceHover:null};
+  return { ...presentation, scene:'platform', journal:false, rhyme:false, wick:false, wickTaken:false, riddleTrue:false, riddleMisses:0, sealEarned:false, sealed:false, rhymeBeforeLamp:false, memories:[], items:[], selected:null, verb:'Use', lamp:false, key:false, cage:false, spliced:false, brake:false, ending:false, departure:0, hover:null, fenX:456, targetX:456, pending:null, time:0, moves:0, dialogue:{ speaker:'ODILE', text:lines.cover, choices:[] } };
 }
 export function objective(state) {
-  if (state.spliced) return 'Objective: cable spliced, mail aboard — free the winch brake with the brass crank';
-  if (state.cage) return 'Objective: splice the frayed cable with rope, then free the winch';
-  if (state.key) return 'Objective: unlock the mail cage — bring the rope and the night mail';
-  if (state.lamp) return 'Objective: ask Odile for the cage key — she remembers the storm';
-  return 'Objective: light the signal lamp, splice the cable, free the winch — before moonrise';
+  if (state.ending) return 'The last car climbs.';
+  if (state.spliced) return 'Free the brake with the brass crank.';
+  if (state.cage) return 'Bind the frayed cable with rope.';
+  if (state.key) return 'Unlock the mail cage.';
+  if (state.lamp) return 'Ask Odile for the cage key.';
+  return 'Wake the signal lamp.';
 }
 export function act(state, id, selected = state.selected, verb = state.verb) {
   state.moves++;

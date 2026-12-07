@@ -1,11 +1,10 @@
-# Emberline v2 capture handoff
+# Emberline v3 capture handoff
 
-V2 code and deterministic presets are ready. This session attempted the mandatory
-local capture loop with `node tools/capture.mjs`: HTTP listening failed with
-`listen EPERM` on `0.0.0.0:8080`. A separate headless Chrome startup with an explicit
-temporary profile failed: `Hatch WebGL domain policy is required for browser startup`.
-No v2 render could be captured or visually inspected. The four existing JPEGs are
-unchanged v1 images, **not evidence of v2**. Replace them before submitting v2.
+**CAPTURE BLOCKED.** This v3 session ran `node tools/capture.mjs`; the local
+server failed with `listen EPERM` on `0.0.0.0:8080`, before Chrome or JPEG
+conversion could run. No v3 render has been visually inspected at full or
+thumbnail size. Existing JPEGs are stale v1 images, **not evidence of v3**.
+Replace all four externally before submitting. No screenshots were fabricated.
 
 On a host permitting localhost HTTP and Chrome (Node 22.18+ and Python Pillow):
 
@@ -18,13 +17,17 @@ JPEG quality 82 without cropping/compositing, and enforces the 256 KiB limit.
 
 | Preset URL | Output | Required visual inspection |
 | --- | --- | --- |
-| `http://localhost:8080/?state=cover` | `screenshots/1-cover.jpg` | Dusk platform; Fen, Odile and broad-hatted Tamm with lantern; stars and moon halo; warm door; at least three labels; full “Use Ember Oil Flask on Signal Lamp” hover; Odile’s original cover line; two items; objective, verbs, moonrise clock |
-| `http://localhost:8080/?state=talk` | `screenshots/2-talk.jpg` | Lit signal; Odile’s verbatim storm-night memory plus riddle question; all three large choice pills readable; journal closed |
-| `http://localhost:8080/?state=splice` | `screenshots/3-splice.jpg` | Amber Lamp Room, Fen and Tamm; stopped clock, drawer, board and bench; journal open at right with live faults, four rhyme lines and four earned memories; exactly five items: crank, flask, rope, pouch, seal; updated objective |
-| `http://localhost:8080/?state=ending` | `screenshots/4-ending.jpg` | Climbing car and moonrise; “THE MAIL FLIES TONIGHT”; “WHAT ODILE WILL TELL THE VALLEY”; three real branches for true riddle, used seal, rhyme before lamp; small completion summary |
+| `http://localhost:8080/?state=cover` | `screenshots/1-cover.jpg` | Lit signal, spliced cable; exactly five items (crank, flask, rope, pouch, seal); Fen, Odile, Tamm and lantern; reactive “There she glows” line; only Signal Lamp, Winch Wheel, Lamp Room Door labels; full “Use Brass Crank on Winch Wheel”; one objective, compact moonrise, journal button; all four painted notice lines clear |
+| `http://localhost:8080/?state=talk` | `screenshots/2-talk.jpg` | Lit lamp, Fen and Odile; original memory above enlarged riddle question; three large pills fully readable with first highlighted; journal closed |
+| `http://localhost:8080/?state=splice` | `screenshots/3-splice.jpg` | Amber Lamp Room behind large journal; ✓ SIGNAL, ✓ CABLE, ○ BRAKE; all four original rhyme lines, first readable at thumbnail size; at most three deed lines; exactly five filled inventory slots |
+| `http://localhost:8080/?state=ending` | `screenshots/4-ending.jpg` | Real departure at 80%; climbing glowing car, moonrise, lit platform signal; Fen waving, Odile and Tamm; only slim “THE MAIL FLIES TONIGHT” caption, no epilogue card or stats |
 
-Open every JPEG at full size and thumbnail size. Fix readability, overlap or missing
-silhouettes in source and re-capture until all four pass. Aim below 200 KiB each.
+Open every JPEG at full size and at about 326px wide; also inspect the cover
+at the judge’s 1000×450 presentation. Check no label/text overlap, all notice
+claims legible, five filled slots on cover/splice, question and each answer
+legible, journal fault marks and first rhyme line legible, and ending car,
+lamp and all three figures instantly identifiable. Fix any failure in source
+and re-capture until all four pass. Enforce ≤256 KiB each; aim below 200 KiB.
 The presets advance the actual puzzle machine; they do not use a separate renderer.
 
 ```
@@ -33,16 +36,20 @@ mkdir -p out
 MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-V2 fallback verification passed: strict mock-canvas rendering of both scenes and
+V3 fallback verification passed: strict mock-canvas rendering of both scenes and
 journal, all four presets, actual mouse/keyboard full completion, walk-before-act,
 missing-wick refusal, riddle wrong answers and retry, seven item types, five late
-slots, Tamm’s before/after memory, optional sealed and unsealed finishes, journal
-provenance, branching epilogues, replay and actual entry-module boot/frame checks.
+slots (including the cover), Tamm’s before/after memory, optional sealed and
+unsealed finishes, journal provenance, branching epilogues, replay and actual
+entry-module boot/frame checks. The cover and ending assertions deliberately
+changed to the new states. The full input run now presses Enter once to reveal
+the real epilogue and once more to replay; clicking the scene also reveals it.
 Browser layout, small-size legibility, audible audio and human playfeel remain
 unverified. No 3D, multiplayer or imported-asset claims apply.
 
-Local packaging succeeded: `out/dossier.json`, `out/game/` and `out/screenshots/`
-exist. Its copied screenshots are still the v1 files. The vendor packager and
-`serve.ts` are unchanged. An independent source review caught the inherited journal
-overlay in the riddle preset; scene transitions now close it and verification
-asserts it stays closed in that preset. Visual review still requires external capture.
+The v2 epilogue copy and memory dialogue are retained. The journal shows the
+three most recent deeds without deleting earned memories. The station notice
+is drawn as timber bolted above the station wall on roof posts in normal play as well as
+presets. All finish washes, rim lights, grain and vignette are ordinary scene
+rendering. Presets only advance the actual puzzle machine and freeze its clock.
+No commit or deployment was made. Visual review still requires external capture.

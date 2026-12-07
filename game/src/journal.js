@@ -4,18 +4,17 @@ export const rhyme = 'Wick trimmed true and lamp lit bright, / cable spliced aga
 export function remember(state,line) { if(!state.memories.includes(line))state.memories.push(line); }
 export function drawJournal(ctx,state) {
   if(!state.journal)return;
-  ctx.fillStyle='#ecdbb8';ctx.beginPath();ctx.roundRect(566,132,438,315,7);ctx.fill();ctx.strokeStyle='#ac8050';ctx.lineWidth=3;ctx.stroke();
-  ctx.fillStyle='#523a2b';ctx.font='bold 23px Georgia';ctx.fillText('THE KEEPER’S JOURNAL',585,162);
-  ctx.font='13px sans-serif';ctx.fillText('J / ESC to close',870,183);
-  ctx.font='bold 16px sans-serif';ctx.fillText(`${state.lamp?'✓':'○'} SIGNAL   ${state.spliced?'✓':'○'} CABLE   ${state.brake?'✓':'○'} BRAKE`,585,208);
-  ctx.strokeStyle='#ab895a';ctx.beginPath();ctx.moveTo(585,220);ctx.lineTo(985,220);ctx.stroke();
-  ctx.font='bold 14px sans-serif';ctx.fillText('THE KEEPER’S RHYME',585,242);
-  ctx.font='italic 17px Georgia';
-  if(state.rhyme)rhyme.split(' / ').forEach((verse,i)=>ctx.fillText(verse,585,265+i*21));
-  else wrapText(ctx,'A verse waits on the Lamp Room notice board.',585,267,390,21);
-  ctx.font='bold 13px sans-serif';ctx.fillText('WHAT THE VALLEY WILL REMEMBER',585,354);
-  ctx.font='15px Georgia';
-  const shown=state.memories;
-  if(!shown.length)ctx.fillText('The page is waiting for your first deed.',585,380);
-  shown.forEach((memory,i)=>ctx.fillText(`• ${memory}`,585,375+i*16));
+  ctx.fillStyle='#ecdbb8';ctx.beginPath();ctx.roundRect(280,82,724,367,7);ctx.fill();ctx.strokeStyle='#ac8050';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#523a2b';ctx.font='bold 30px Georgia';ctx.fillText('THE KEEPER’S JOURNAL',304,120);
+  ctx.font='15px sans-serif';ctx.fillText('J / ESC',918,119);
+  ctx.font='bold 29px sans-serif';ctx.fillText(`${state.lamp?'✓':'○'} SIGNAL   ${state.spliced?'✓':'○'} CABLE   ${state.brake?'✓':'○'} BRAKE`,304,165);
+  ctx.strokeStyle='#ab895a';ctx.beginPath();ctx.moveTo(304,179);ctx.lineTo(980,179);ctx.stroke();
+  ctx.font='italic 30px Georgia';
+  if(state.rhyme)rhyme.split(' / ').forEach((verse,i)=>ctx.fillText(verse,304,215+i*35));
+  else wrapText(ctx,'A verse waits on the Lamp Room notice board.',304,215,660,35);
+  ctx.font='bold 17px sans-serif';ctx.fillText('DEEDS THE VALLEY REMEMBERS',304,350);
+  ctx.font='22px Georgia';
+  const shown=state.memories.slice(-3);
+  if(!shown.length)ctx.fillText('Your first deed awaits.',304,380);
+  shown.forEach((memory,i)=>ctx.fillText(`• ${memory}`,304,378+i*28));
 }

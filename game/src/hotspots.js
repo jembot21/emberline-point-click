@@ -20,6 +20,7 @@ export function cursorLabel(state) {
 }
 export function drawHotspots(ctx, state) {
   for (const h of sceneHotspots(state)) {
+    if(!['lamp','winch','door'].includes(h.id) && state.hover!==h.id)continue;
     const hover = state.hover === h.id;
     const done = (h.id==='lamp' && state.lamp) || (h.id==='cable' && state.spliced) || (h.id==='cage' && state.cage);
     ctx.font = `${hover ? 'bold ' : ''}13px sans-serif`;

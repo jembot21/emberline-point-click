@@ -8,7 +8,7 @@ export function line(ctx, points, color, width=1) {
   ctx.beginPath(); points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
 }
 export function ellipse(ctx,x,y,rx,ry,color) {ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
-function wash(ctx,x,y,r,color) {
+export function wash(ctx,x,y,r,color) {
   const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#ffd58a00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
 }
 function pine(ctx,x,y,size,color) {
@@ -16,7 +16,12 @@ function pine(ctx,x,y,size,color) {
   for(let i=0;i<4;i++) {const yy=y-size+i*size*.2,w=size*(.16+i*.065);path(ctx,[[x,yy],[x-w,yy+size*.43],[x+w,yy+size*.43]],color);}
 }
 function valley(ctx,night) {
-  const g=ctx.createLinearGradient(0,75,0,450);g.addColorStop(0,night?'#27354f':'#62617d');g.addColorStop(.44,night?'#708399':'#daa18a');g.addColorStop(1,'#adc0bb');ctx.fillStyle=g;ctx.fillRect(0,0,1024,460);
+  const g=ctx.createLinearGradient(0,60,0,460);g.addColorStop(0,night?'#202e49':'#343b59');g.addColorStop(.24,'#66516e');g.addColorStop(.48,night?'#7d8296':'#b88288');g.addColorStop(.7,'#a69a9a');g.addColorStop(1,'#477b81');ctx.fillStyle=g;ctx.fillRect(0,0,1024,460);
+  for(let i=0;i<24;i++){
+    const y=72+i*12;
+    ellipse(ctx,180+(i*113)%800,y,280+i%4*55,8+i%5*3,i%2?'#fbd0aa08':'#243a5b0b');
+    line(ctx,[[300+(i*59)%420,y],[900+(i*13)%110,y-6]],'#e7b6b30c',4+i%3*3);
+  }
   wash(ctx,831,155,155,night?'#e4e5c83d':'#ffe2b642');
   for(let i=0;i<49;i++){const x=328+(i*137)%685,y=89+(i*53)%96;ellipse(ctx,x,y,i%9===0?1.5:.8,i%9===0?1.5:.8,'#fff0c599');}
   wash(ctx,849,144,90,'#fff1b72b');
@@ -107,6 +112,8 @@ export function drawCar(ctx,x,y,scale=1,mail=false) {
   ctx.fillStyle='#2a4149';ctx.fillRect(-71,-3,120,5);ctx.fillRect(-78,34,134,8);
   line(ctx,[[-69,44],[52,44]],'#e0b27b',2);ctx.fillStyle='#f5d3a1';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText('WREN HOLLOW',-10,17);ctx.font='8px sans-serif';ctx.fillText('NIGHT POST  /  07',-10,29);
   if(mail){ctx.fillStyle='#b77f57';ctx.fillRect(-30,-36,31,23);ellipse(ctx,-14,-22,4,4,'#a24543');}
+  line(ctx,[[-81,-60],[-68,-75],[48,-75],[61,-60],[61,28]],'#ffe0a5aa',2);
+  wash(ctx,-8,-27,90,mail?'#ffcb683d':'#ffcb681a');
   ctx.restore();
 }
 export function drawBackdrop(ctx,state) {
@@ -120,6 +127,14 @@ export function drawBackdrop(ctx,state) {
   path(ctx,[[679,466],[727,525],[738,525],[719,465]],'#233d48');
   line(ctx,[[734,402],[734,358],[816,398],[816,440]],'#38464b',5);line(ctx,[[741,373],[811,408]],'#a88c67',2);
   station(ctx,state);
+  // A real timber notice, bolted above the station wall on roof posts.
+  line(ctx,[[34,164],[34,190]],'#453a3b',8);line(ctx,[[266,163],[266,191]],'#453a3b',8);
+  const notice=ctx.createLinearGradient(0,68,0,168);notice.addColorStop(0,'#513d38');notice.addColorStop(.5,'#714b3c');notice.addColorStop(1,'#423639');
+  ctx.fillStyle=notice;ctx.fillRect(12,68,615,100);ctx.strokeStyle='#d2a56a';ctx.lineWidth=3;ctx.strokeRect(12,68,615,100);
+  for(let i=0;i<4;i++)line(ctx,[[18,72+i*24],[621,72+i*24]],'#e8b77918',2);
+  ctx.fillStyle='#ffe7b4';ctx.font='bold 23px Georgia';ctx.textAlign='center';
+  ['TWO ROOMS TO EXPLORE','TWO NEIGHBOURS WHO REMEMBER YOU','SEVEN THINGS TO MEND & CARRY','AN ENDING RETOLD FROM YOUR DEEDS'].forEach((text,i)=>ctx.fillText(text,319,90+i*24));ctx.textAlign='left';
+  ctx.fillStyle='#f2d3a0';ctx.font='22px Georgia';ctx.fillText('E M B E R L I N E',24,181);
   if(!state.ending)drawCar(ctx,850,361,1,state.cage);
   else {const t=Math.min(1,state.departure);drawCar(ctx,850+t*45,361-t*109,1-t*.22,true);}
   // The mail cage: an iron frame, brass lock and hanging letters.
@@ -134,4 +149,11 @@ export function drawBackdrop(ctx,state) {
   let seed=7142;
   for(let i=0;i<2600;i++){seed=(seed*1664525+1013904223)>>>0;const x=seed%1024;seed=(seed*1664525+1013904223)>>>0;const y=85+seed%370;ctx.fillStyle=i%2?'#fff0c5':'#172e37';ctx.fillRect(x,y,i%3+1,1);}
   ctx.restore();
+}
+
+// One quiet edge wash, after characters and before interface lettering.
+export function drawVignette(ctx) {
+  const shade=ctx.createRadialGradient(510,290,170,510,290,580);
+  shade.addColorStop(0,'#101e3000');shade.addColorStop(.65,'#101e3009');shade.addColorStop(1,'#101e3070');
+  ctx.fillStyle=shade;ctx.fillRect(0,64,1024,418);
 }

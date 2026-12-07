@@ -1,4 +1,4 @@
-import { drawBackdrop } from './backdrop.js';
+import { drawBackdrop, drawVignette } from './backdrop.js';
 import { drawCharacters } from './characters.js';
 import { drawHotspots, cursorLabel } from './hotspots.js';
 import { drawDialogue, epilogue } from './dialogue.js';
@@ -17,14 +17,10 @@ applyShot(state,preset);
 bindInput(canvas,state,()=>{Object.assign(state,createState());});
 let previous=0;
 function header() {
-  ctx.fillStyle='#102b36f5';ctx.fillRect(0,0,1024,82);
-  ctx.fillStyle='#f1d3a0';ctx.font='29px Georgia,serif';ctx.fillText('E M B E R L I N E',24,36);
-  ctx.fillStyle='#c6a986';ctx.font='italic 15px Georgia';ctx.fillText('The Last Car Up',318,35);
+  ctx.fillStyle='#102b36f5';ctx.fillRect(0,0,1024,64);
   ctx.fillStyle=state.journal?'#d9b77d':'#2d4b51';ctx.beginPath();ctx.roundRect(471,14,148,29,5);ctx.fill();ctx.fillStyle=state.journal?'#233a3d':'#f5d7a4';ctx.font='bold 13px sans-serif';ctx.fillText('J  KEEPER’S JOURNAL',480,34);
-  ctx.textAlign='right';ctx.fillStyle='#d1b486';ctx.font='10px sans-serif';ctx.fillText('WREN HOLLOW  /  A KEEPER’S TALE',998,25);
-  ctx.fillStyle='#8eb4b5';ctx.fillText(`${state.lamp?'●':'○'} SIGNAL    ${state.spliced?'●':'○'} CABLE    ${state.brake?'●':'○'} BRAKE`,998,45);ctx.textAlign='left';
-  ctx.strokeStyle='#9b7d51';ctx.beginPath();ctx.moveTo(24,50.5);ctx.lineTo(1000,50.5);ctx.stroke();
-  ctx.fillStyle='#f3d5aa';ctx.font='12px sans-serif';ctx.fillText(objective(state),24,70);
+  ctx.textAlign='right';ctx.fillStyle='#d1b486';ctx.font='bold 18px sans-serif';ctx.fillText('☾ 19:40 · MOONRISE',998,36);ctx.textAlign='left';
+  ctx.fillStyle='#f3d5aa';ctx.font='20px Georgia';ctx.fillText(objective(state),24,35);
 }
 function ending() {
   ctx.fillStyle='#102b36ed';ctx.fillRect(27,152,700,273);ctx.strokeStyle='#cca974';ctx.lineWidth=1;ctx.strokeRect(34.5,159.5,685,258);
@@ -42,15 +38,26 @@ function draw(timestamp) {
   updateWalking(state,dt);
   if(!preset)state.time+=dt;
   if(state.ending && preset!=='ending')state.departure=Math.min(1,state.departure+dt*.19);
-  ctx.clearRect(0,0,1024,640);if(state.scene==='lamp-room')drawLampRoom(ctx,state);else drawBackdrop(ctx,state);drawCharacters(ctx,state);header();
+  ctx.clearRect(0,0,1024,640);
+  ctx.save();
+  if(state.ending && !state.epilogue){
+    const cliff=ctx.createLinearGradient(0,455,0,592);cliff.addColorStop(0,'#233d48');cliff.addColorStop(1,'#102531');
+    ctx.fillStyle=cliff;ctx.fillRect(0,455,1024,137);
+  }
+  if(state.scene==='lamp-room')drawLampRoom(ctx,state);else drawBackdrop(ctx,state);drawCharacters(ctx,state);drawVignette(ctx);ctx.restore();
+  if(!state.ending || state.epilogue)header();
   if(!state.ending){
     drawHotspots(ctx,state);
     const label=cursorLabel(state);ctx.font='bold 13px sans-serif';const width=ctx.measureText(label).width+36;
-    ctx.fillStyle='#102b36f2';ctx.beginPath();ctx.roundRect((1024-width)/2,99,width,29,14);ctx.fill();ctx.strokeStyle='#d4ad72';ctx.stroke();ctx.fillStyle='#ffe0a1';ctx.textAlign='center';ctx.fillText(label,512,118);ctx.textAlign='left';
+    ctx.fillStyle='#102b36f2';ctx.beginPath();ctx.roundRect(1000-width,99,width,29,14);ctx.fill();ctx.strokeStyle='#d4ad72';ctx.stroke();ctx.fillStyle='#ffe0a1';ctx.textAlign='center';ctx.fillText(label,1000-width/2,118);ctx.textAlign='left';
     drawInventory(ctx,state);
     drawJournal(ctx,state);
-  } else ending();
-  drawDialogue(ctx,state);
+  } else if(state.epilogue)ending();
+  else {
+    ctx.fillStyle='#102932';ctx.fillRect(0,592,1024,48);
+    ctx.textAlign='center';ctx.fillStyle='#f3d8a6';ctx.font='bold 32px Georgia';ctx.fillText('THE MAIL FLIES TONIGHT',512,626);ctx.textAlign='left';
+  }
+  if(!state.ending)drawDialogue(ctx,state);
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);

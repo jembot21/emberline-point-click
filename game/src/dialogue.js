@@ -56,15 +56,20 @@ export function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 }
 export function drawDialogue(ctx, state) {
   const isRiddle=state.dialogue.choices.length===3;
-  const top=isRiddle?405:461;
+  const top=isRiddle?379:state.dialogue.choices.length?425:461;
   ctx.fillStyle = '#102932f5'; ctx.fillRect(18, top, 988, 542-top);
   ctx.strokeStyle = '#b49160'; ctx.lineWidth = 1; ctx.strokeRect(18.5, top+.5, 987, 541-top);
   ctx.fillStyle = '#e4b87d'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(state.dialogue.speaker, 36, top+21);
-  ctx.fillStyle = '#f8ead4'; ctx.font = '17px Georgia, serif';
-  wrapText(ctx, state.dialogue.text, 111, top+22, 866, 22);
+  ctx.fillStyle = '#f8ead4'; ctx.font = state.dialogue.choices.length?'22px Georgia, serif':'24px Georgia, serif';
+  if(isRiddle){
+    const [memory,question]=state.dialogue.text.split(' One question, like your father had it: ');
+    ctx.font='16px Georgia';wrapText(ctx,memory,111,top+21,866,19);
+    ctx.font='bold 27px Georgia';wrapText(ctx,question,36,top+72,948,30);
+  } else wrapText(ctx, state.dialogue.text, 111, top+26, 866, 27);
   state.dialogue.choices.forEach((choice, index) => {
-    const width=isRiddle?284:425, x = 111 + index * width;
-    ctx.fillStyle = '#36555c';ctx.beginPath();ctx.roundRect(x, 511, width-10, 27,13);ctx.fill();ctx.strokeStyle='#b99a68';ctx.stroke();
-    ctx.fillStyle = '#ffe1a5'; ctx.font = '14px sans-serif'; ctx.fillText(`${index + 4}  ${choice}`, x + 10, 530);
+    const width=isRiddle?324:425, x = (isRiddle?26:111) + index * width;
+    const highlighted=state.choiceHover===index || (state.choiceHover==null && index===0);
+    ctx.fillStyle = highlighted?'#efd193':'#36555c';ctx.beginPath();ctx.roundRect(x, isRiddle?494:511, width-10, isRiddle?44:27,13);ctx.fill();ctx.strokeStyle='#b99a68';ctx.stroke();
+    ctx.fillStyle = highlighted?'#17323a':'#ffe1a5'; ctx.font = isRiddle?'bold 21px Georgia':'14px sans-serif'; ctx.fillText(`${index + 4}  ${choice}`, x + 10, isRiddle?523:530);
   });
 }
